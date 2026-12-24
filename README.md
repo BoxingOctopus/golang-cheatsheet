@@ -58,7 +58,11 @@ Import the repo into Vercel. It detects SvelteKit and needs no settings. Canonic
 
 [![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/); see [LICENSE](LICENSE). The third-party material below keeps its own terms.
+| What | License |
+| --- | --- |
+| Code samples: everything in `samples/`, plus the snippets shown on the site | [MIT](LICENSE-MIT) |
+| Everything else: text, diagrams, design and site code | [CC BY-NC-SA 4.0](LICENSE) |
+| Third-party artwork and fonts | Their own terms, listed under Credits |
 
 ## Credits
 

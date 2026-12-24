@@ -2,6 +2,9 @@ The Go Cheat Sheet, by Boxing Octopus Creative (https://boxingoctop.us), is
 licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
 International License (CC BY-NC-SA 4.0). The full text follows.
 
+The code samples (everything in samples/, plus the snippets shown on the site)
+are available under the MIT License instead. See LICENSE-MIT.
+
 This license does not cover third-party material, which keeps its own terms:
 
 - Go is a trademark of Google LLC.
