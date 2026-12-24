@@ -1,0 +1,34 @@
+{
+	"name": "golang-cheatsheet",
+	"private": true,
+	"version": "0.1.0",
+	"license": "CC-BY-NC-SA-4.0",
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check",
+		"test": "node --test src/lib/lib.test.js && npm run test:go",
+		"test:go": "cd samples && go vet ./... && go test ./..."
+	},
+	"devDependencies": {
+		"@fontsource-variable/work-sans": "^5.0.0",
+		"@lucide/svelte": "1.72.0",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.4.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@tailwindcss/vite": "4.3.5",
+		"@types/node": "^26.6.12",
+		"flowbite-svelte": "1.33.1",
+		"svelte": "^5.58.0",
+		"svelte-check": "^4.7.8",
+		"tailwindcss": "4.3.5",
+		"vite": "^8.3.8"
+	}
+}
