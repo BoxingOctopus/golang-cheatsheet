@@ -79,15 +79,15 @@
 	{/snippet}
 </Banner>
 
-<div class="wrap">
-	<StickyBar>
-		<FilterInput bind:value={query} placeholder="Filter this page, e.g. slice, append, map…" label="Filter this page" count={term ? `${count(shown)} of ${total}` : `${total} entries`} />
-		<SectionLinks links={guide.sections.map((s) => [s.id, s.nav])} />
-	</StickyBar>
+<StickyBar>
+	<FilterInput bind:value={query} placeholder="Filter this page, e.g. slice, append, map…" label="Filter this page" count={term ? `${count(shown)} of ${total}` : `${total} entries`} />
+	<SectionLinks links={guide.sections.map((s) => [s.id, s.nav])} />
+</StickyBar>
 
-	<main>
+<div class="wrap">
+	<main id="main">
 		{#each shown as s (s.id)}
-			<section id={s.id}>
+			<section class="section" id={s.id}>
 				<h2 class="marked">{s.title}</h2>
 				{#if s.intro && !term}<p class="intro">{@html s.intro}</p>{/if}
 				{#each s.blocks as b, i (i)}
@@ -101,7 +101,7 @@
 						{#each b.pairs as p (p.title)}
 							<div class="mt-3 grid gap-3">
 								<div class="grid gap-1">
-									<h3 class="text-lg">{p.title}</h3>
+									<h3>{p.title}</h3>
 									<p class="text-muted">{@html p.why}</p>
 								</div>
 								<div class="cards">
@@ -120,7 +120,7 @@
 		{/each}
 	</main>
 
-	<a href={resolve(next.path)} class="next mt-14 flex items-center justify-between gap-4 rounded-lg bg-primary-500 px-5 py-4 text-[#052029] no-underline hover:bg-primary-300">
+	<a href={resolve(next.path)} class="next mt-14 flex items-center justify-between gap-4 rounded-(--radius) bg-primary-500 px-5 py-4 text-[#052029] no-underline hover:bg-primary-300">
 		<span class="grid"><span class="text-sm">Next page</span><strong class="text-xl">{next.label}</strong><span class="text-sm">{next.blurb}</span></span>
 		<ArrowRight size={28} aria-hidden="true" />
 	</a>

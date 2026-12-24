@@ -2,6 +2,8 @@
    Gopher Blue #00add8, Light Blue #5dc9e2, Aqua #00a29c, Fuchsia #ce3262, Yellow #fddd00. */
 @import 'tailwindcss';
 @import '@fontsource-variable/work-sans/wght.css';
+/* The layout every cheat sheet site shares. In a layer, so Flowbite's utility classes override it. */
+@import './skeleton.css' layer(components);
 @source '../node_modules/flowbite-svelte/dist';
 
 /* Go Mono, the typeface made for Go source code. See static/fonts/LICENSE.txt. */
@@ -66,6 +68,16 @@
 }
 
 :root {
+  /* Shape and type, read by skeleton.css. The colours it reads are below. */
+  --radius: 8px;
+  --h1-font: 800 clamp(39px, 6.4vw, 68px)/0.98 var(--font-sans);
+  --h1-track: -0.035em;
+  --h2-font: 800 28px/1.15 var(--font-sans);
+  --brand-font: 700 17px/1 var(--font-sans);
+  --focus: var(--accent);
+  --slab: #0b2630;
+  --slab-fg: #d8edf3;
+
   --gopher: #00add8;
   --ink: #052029;
   --bg: #f2f9fb;
@@ -102,11 +114,8 @@
 @layer base {
   html { color-scheme: light; }
   [hidden] { display: none !important; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; padding-bottom: 40px; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
   body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--gopher); }
-  h1 { font-weight: 800; font-size: clamp(36px, 7vw, 68px); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
-  h2 { font-weight: 800; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
-  h3 { font-weight: 650; font-size: 16px; line-height: 1.3; }
   p { max-width: 72ch; }
   a { color: var(--accent); text-underline-offset: 2px; }
   a:not([class]) { text-decoration: underline; }
@@ -117,26 +126,11 @@
 }
 
 @layer components {
-  .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-
-  /* Search bar and section links stick together (StickyBar.svelte). */
-  .sticky-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
-  .toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
-  @media (max-width: 640px) {
-    .sticky-bar .toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  }
-
-  section { padding-block: 48px 0; display: grid; gap: 16px; scroll-margin-top: calc(var(--sticky-h, 110px) - 20px); }
-  section > * { min-width: 0; }
-  section > .intro { color: var(--muted); font-size: 16px; }
+  .intro { color: var(--muted); }
 
   /* Section headings are marked with a gopher hole, like the rings in the banner. */
   .marked { display: flex; align-items: center; gap: 12px; }
   .marked::before { content: ''; flex: none; width: 20px; height: 20px; border: 5px solid var(--gopher); border-radius: 50%; }
-
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; grid-auto-flow: dense; }
-  .cards > .wide { grid-column: 1 / -1; }
-  @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 
   /* Tables whose first column copies on click */
   .cmd-table td.cmd { cursor: copy; }
@@ -158,7 +152,7 @@
   .empty { color: var(--muted); padding-block: 40px; }
 
   /* Code stays on a dark slab in both themes. */
-  .slab { background: #0b2630; color: #d8edf3; }
+  .slab { background: var(--slab); color: var(--slab-fg); }
   .hl-kw { color: #5dc9e2; font-weight: 700; }
   .hl-type { color: #7fe0d9; }
   .hl-fn { color: #ffe95c; }
