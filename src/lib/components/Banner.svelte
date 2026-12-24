@@ -4,7 +4,7 @@
 	let { eyebrow, title, gopher, tall = false, children, actions } = $props();
 </script>
 
-<header class={['banner', { tall }]}>
+<header class={['hero', { tall }]}>
 	<div class="wrap inner">
 		<div class="text">
 			<div class="eyebrow">{eyebrow}</div>
@@ -18,7 +18,7 @@
 </header>
 
 <style>
-	.banner { position: relative; overflow: hidden; background: var(--gopher); color: var(--ink); }
+	.hero { position: relative; overflow: hidden; background: var(--gopher); color: var(--ink); }
 	.inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; }
 	.text { position: relative; z-index: 1; display: grid; gap: 12px; padding-block: 44px; min-width: 0; }
 	.tall .text { padding-block: 48px 52px; }
