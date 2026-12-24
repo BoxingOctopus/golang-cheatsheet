@@ -52,7 +52,7 @@
 				<p class="max-w-none">
 					<a href="https://boxingoctop.us" target="_blank" rel="noopener" class={link}>A Boxing Octopus Creative Project</a>.
 					Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener" class={link}>CC BY-NC-SA 4.0</a>, except for third-party artwork and fonts.
-					Code samples: <a href="https://github.com/BoxingOctopus/golang-cheatsheet/blob/main/LICENSE-MIT" target="_blank" rel="noopener" class={link}>MIT</a>.
+					Code samples: <a href="/LICENSE-MIT.txt" target="_blank" rel="noopener" class={link}>MIT</a>.
 				</p>
 			</div>
 			<p class="max-w-none">
