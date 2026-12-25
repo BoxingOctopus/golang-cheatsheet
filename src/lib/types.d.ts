@@ -23,6 +23,8 @@ export type Block =
 	/** `text` is what the page filter matches against. */
 	| { diagrams: Component[]; text: string }
 	| { pairs: { title: string; why: string; bad: string; good: string }[] }
+	/** What the thing is, why you'd use it, and when you wouldn't. HTML. */
+	| { about: { what: string; why: string[]; not: string[] } }
 	| { callout: { kind?: 'tip' | 'warn' | 'info'; title?: string; html: string } };
 
 export interface Section {

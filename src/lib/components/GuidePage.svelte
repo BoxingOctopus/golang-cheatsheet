@@ -44,6 +44,7 @@
 			return pairs.length ? { pairs } : null;
 		}
 		if ('diagrams' in b) return has(b.text) ? b : null;
+		if ('about' in b) return has(b.about.what, ...b.about.why, ...b.about.not) ? b : null;
 		return has(b.callout.title ?? '', b.callout.html) ? b : null;
 	}
 
@@ -110,6 +111,18 @@
 								</div>
 							</div>
 						{/each}
+					{:else if 'about' in b}
+						<div class="about">
+							<p class="what">{@html b.about.what}</p>
+							<div>
+								<h3>Why you’d use it</h3>
+								<ul>{#each b.about.why as item (item)}<li>{@html item}</li>{/each}</ul>
+							</div>
+							<div>
+								<h3>When to pick something else</h3>
+								<ul>{#each b.about.not as item (item)}<li>{@html item}</li>{/each}</ul>
+							</div>
+						</div>
 					{:else}
 						<Callout kind={b.callout.kind} title={b.callout.title}><p>{@html b.callout.html}</p></Callout>
 					{/if}
