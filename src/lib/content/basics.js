@@ -12,6 +12,26 @@ export const guide = {
 	gopher: 'happy',
 	sections: [
 		{
+			id: 'what-and-why', nav: 'What & why', title: 'What Is Go, and Why Use It?',
+			blocks: [
+				{ about: {
+					what: 'Go is a small, compiled language that came out of Google, made for servers and command-line tools that a whole team works on. It builds in seconds to a single file you can copy to a machine and run, and doing many things at once is part of the language.',
+					why: [
+						'<strong>It’s small.</strong> You can learn the syntax in a weekend. Other people’s Go looks like yours, because <code>gofmt</code> settles the arguments.',
+						'<strong>Concurrency is built in.</strong> Put <code>go</code> in front of a call and it runs alongside. Goroutines are cheap enough to have thousands.',
+						'<strong>Shipping is copying a file.</strong> One binary, nothing to install next to it, and you can build it for another system from your own.',
+						'<strong>The standard library goes far.</strong> A web server, JSON, tests and profiling, before you add a dependency. Docker, Kubernetes and Terraform are all written in Go.'
+					],
+					not: [
+						'<strong>You need every last drop of speed.</strong> Go has a garbage collector. <a href="https://rust.cheatsheets.boxingoctopus.io">Rust</a> doesn’t, and makes you work for it.',
+						'<strong>You’re exploring data or training models.</strong> The libraries for that are in <a href="https://python.cheatsheets.boxingoctopus.io">Python</a>.',
+						'<strong>It runs in the browser.</strong> Go can compile to WebAssembly, but the downloads are big. Use <a href="https://typescript.cheatsheets.boxingoctopus.io">TypeScript</a>.',
+						'<strong>You want a clever type system.</strong> Go keeps its types plain on purpose. <a href="https://rust.cheatsheets.boxingoctopus.io">Rust</a> and <a href="https://typescript.cheatsheets.boxingoctopus.io">TypeScript</a> can say much more.'
+					]
+				} }
+			]
+		},
+		{
 			id: 'start', nav: 'Start', title: 'Start Here',
 			blocks: [
 				{ cards: [
